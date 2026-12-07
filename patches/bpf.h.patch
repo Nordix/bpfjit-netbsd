@@ -1,5 +1,5 @@
 diff --git a/src/net/bpf.h b/src/net/bpf.h
-index bc9d3dd..1f0c174 100644
+index bc9d3dd..f2ccb46 100644
 --- a/src/net/bpf.h
 +++ b/src/net/bpf.h
 @@ -40,7 +40,11 @@
@@ -15,7 +15,21 @@ index bc9d3dd..1f0c174 100644
  #include <sys/time.h>
  
  /* BSD style release date */
-@@ -219,7 +223,8 @@ struct bpf_hdr32 {
+@@ -48,9 +52,13 @@
+ 
+ /* Date when COP instructions and external memory have been released. */
+ #define BPF_COP_EXTMEM_RELEASE 20140624
++#endif /* !lib_pcap_bpf_h */
+ 
+ __BEGIN_DECLS
+ 
++/* Avoid redefines when using libpcap */
++#ifndef lib_pcap_bpf_h
++
+ typedef	int bpf_int32;
+ typedef	u_int bpf_u_int32;
+ 
+@@ -219,7 +227,8 @@ struct bpf_hdr32 {
  #endif
  
  /* Pull in data-link level type codes. */
@@ -25,7 +39,7 @@ index bc9d3dd..1f0c174 100644
  
  /*
   * The instruction encodings.
-@@ -359,6 +364,8 @@ struct bpf_aux_data {
+@@ -359,6 +368,8 @@ struct bpf_aux_data {
   */
  #define	BPF_MEMWORDS		16
  
@@ -34,7 +48,7 @@ index bc9d3dd..1f0c174 100644
  /*
   * bpf_memword_init_t: bits indicate which words in the external memory
   * store will be initialised by the caller before BPF program execution.
-@@ -367,7 +374,8 @@ typedef uint32_t bpf_memword_init_t;
+@@ -367,7 +378,8 @@ typedef uint32_t bpf_memword_init_t;
  #define	BPF_MEMWORD_INIT(k)	(UINT32_C(1) << (k))
  
  /* Note: two most significant bits are reserved by bpfjit. */
@@ -44,7 +58,7 @@ index bc9d3dd..1f0c174 100644
  
  #ifdef _KERNEL
  /*
-@@ -375,8 +383,9 @@ __CTASSERT(BPF_MEMWORDS + 2 <= sizeof(bpf_memword_init_t) * NBBY);
+@@ -375,8 +387,9 @@ __CTASSERT(BPF_MEMWORDS + 2 <= sizeof(bpf_memword_init_t) * NBBY);
   */
  #define	BPF_MAX_MEMWORDS	30
  
@@ -56,17 +70,18 @@ index bc9d3dd..1f0c174 100644
  #endif
  
  /*
-@@ -596,10 +605,11 @@ void	bpf_jit_freecode(bpfjit_func_t);
+@@ -596,10 +609,14 @@ void	bpf_jit_freecode(bpfjit_func_t);
  
  #endif
  
--int	bpf_validate(const struct bpf_insn *, int);
--u_int	bpf_filter(const struct bpf_insn *, const u_char *, u_int, u_int);
-+/* Unused function specifications removed (libpcap compatibility) */
-+/* int	bpf_validate(const struct bpf_insn *, int); */
-+/* u_int	bpf_filter(const struct bpf_insn *, const u_char *, u_int, u_int); */
++/* Avoid redefines when using libpcap */
++#ifndef lib_pcap_bpf_h
+ int	bpf_validate(const struct bpf_insn *, int);
+ u_int	bpf_filter(const struct bpf_insn *, const u_char *, u_int, u_int);
++#endif /* !lib_pcap_bpf_h */
  
 -u_int	bpf_filter_with_aux_data(const struct bpf_insn *, const u_char *, u_int, u_int, const struct bpf_aux_data *);
++/* Unused function specification removed */
 +/* u_int	bpf_filter_with_aux_data(const struct bpf_insn *, const u_char *, u_int, u_int, const struct bpf_aux_data *); */
  
  /*

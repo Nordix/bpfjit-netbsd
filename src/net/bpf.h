@@ -52,8 +52,12 @@
 
 /* Date when COP instructions and external memory have been released. */
 #define BPF_COP_EXTMEM_RELEASE 20140624
+#endif /* !lib_pcap_bpf_h */
 
 __BEGIN_DECLS
+
+/* Avoid redefines when using libpcap */
+#ifndef lib_pcap_bpf_h
 
 typedef	int bpf_int32;
 typedef	u_int bpf_u_int32;
@@ -605,10 +609,13 @@ void	bpf_jit_freecode(bpfjit_func_t);
 
 #endif
 
-/* Unused function specifications removed (libpcap compatibility) */
-/* int	bpf_validate(const struct bpf_insn *, int); */
-/* u_int	bpf_filter(const struct bpf_insn *, const u_char *, u_int, u_int); */
+/* Avoid redefines when using libpcap */
+#ifndef lib_pcap_bpf_h
+int	bpf_validate(const struct bpf_insn *, int);
+u_int	bpf_filter(const struct bpf_insn *, const u_char *, u_int, u_int);
+#endif /* !lib_pcap_bpf_h */
 
+/* Unused function specification removed */
 /* u_int	bpf_filter_with_aux_data(const struct bpf_insn *, const u_char *, u_int, u_int, const struct bpf_aux_data *); */
 
 /*
