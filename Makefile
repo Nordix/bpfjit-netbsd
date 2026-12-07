@@ -67,6 +67,12 @@ test: bpfjit-test
 test-with-pcap: bpfjit-test-with-pcap
 	./bpfjit-test-with-pcap
 
+# Compile-only check of the headers from C++, in both include orders
+.PHONY: test-headers
+test-headers:
+	$(CXX) $(CPPFLAGS) -Wall -Werror -fsyntax-only test/test-headers.cpp
+	$(CXX) $(CPPFLAGS) -Wall -Werror -fsyntax-only -DNET_BPF_FIRST test/test-headers.cpp
+
 .PHONY: clean
 clean:
 	rm -rf $(obj) $(lib) bpfjit-test bpfjit-test-with-pcap sljit $(sljit) \
